@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elitesolvex.com</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green: #1B8E5A;
+      --green-dark: #146d44;
+      --green-light: #e8f7f0;
+      --white: #ffffff;
+      --bg: #F4F6F8;
+      --text: #2E2E2E;
+      --muted: #6B7280;
+      --blue: #2563EB;
+      --gold: #F59E0B;
+      --red: #DC2626;
+      --shadow: 0 4px 24px rgba(27,142,90,0.10);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(27,142,90,0.1);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: var(--green);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 18px; font-weight: 900;
+      font-family: 'Playfair Display', serif;
+      box-shadow: 0 4px 12px rgba(27,142,90,0.35);
+    }
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 700;
+      color: var(--text);
+    }
+    .logo-text span { color: var(--green); }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-cta { display: flex; gap: 12px; }
+    .btn-outline {
+      padding: 9px 22px; border: 1.5px solid var(--green);
+      color: var(--green); background: transparent;
+      border-radius: 8px; font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--green-light); }
+    .btn-primary {
+      padding: 9px 22px; background: var(--green);
+      color: white; border: none; border-radius: 8px;
+      font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s; box-shadow: 0 4px 14px rgba(27,142,90,0.35);
+    }
+    .btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 130px 5% 80px;
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 70% 40%, rgba(27,142,90,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(37,99,235,0.05) 0%, transparent 70%),
+        var(--bg);
+    }
+    .hero-dots {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(27,142,90,0.15) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.5;
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+      max-width: 1200px; margin: 0 auto; width: 100%;
+    }
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-light); color: var(--green);
+      padding: 6px 14px; border-radius: 100px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+      text-transform: uppercase; margin-bottom: 24px;
+      border: 1px solid rgba(27,142,90,0.2);
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-label::before {
+      content: ''; width: 7px; height: 7px;
+      background: var(--green); border-radius: 50%;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100%{ opacity:1; transform:scale(1); }
+      50%{ opacity:0.5; transform:scale(1.4); }
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      line-height: 1.15; color: var(--text);
+      margin-bottom: 22px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    h1 .accent { color: var(--green); }
+    h1 .underline-wrap {
+      position: relative; display: inline-block;
+    }
+    h1 .underline-wrap::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--green), transparent);
+      border-radius: 2px; animation: growLine 0.8s 0.7s ease both;
+    }
+    @keyframes growLine {
+      from { transform: scaleX(0); transform-origin: left; }
+      to { transform: scaleX(1); transform-origin: left; }
+    }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--muted); max-width: 480px;
+      margin-bottom: 36px; font-weight: 400;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-hero {
+      padding: 14px 30px; border-radius: 10px;
+      font-size: 1rem; font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer; transition: all 0.25s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-hero-primary {
+      background: var(--green); color: white; border: none;
+      box-shadow: 0 6px 24px rgba(27,142,90,0.4);
+    }
+    .btn-hero-primary:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(27,142,90,0.4); }
+    .btn-hero-secondary {
+      background: white; color: var(--text);
+      border: 1.5px solid #e2e6ea;
+    }
+    .btn-hero-secondary:hover { border-color: var(--green); color: var(--green); }
+
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 44px;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .stat { }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 700; color: var(--text);
+    }
+    .stat-num span { color: var(--green); }
+    .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+
+    /* Hero Card Visual */
+    .hero-visual {
+      position: relative;
+      animation: fadeIn 0.8s 0.3s ease both;
+    }
+    .hero-card-main {
+      background: white; border-radius: 20px;
+      padding: 28px; box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+      position: relative; z-index: 2;
+    }
+    .writer-card-header {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 18px;
+    }
+    .writer-avatar {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(135deg, #1B8E5A, #34d399);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .writer-info h4 { font-weight: 600; font-size: 1rem; margin-bottom: 2px; }
+    .writer-info p { font-size: 0.8rem; color: var(--muted); }
+    .badge-phd {
+      margin-left: auto;
+      background: #fef3c7; color: #92400e;
+      padding: 4px 10px; border-radius: 100px;
+      font-size: 0.72rem; font-weight: 700;
+    }
+    .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 12px; }
+    .stars span { color: var(--muted); font-size: 0.8rem; margin-left: 4px; font-family: 'DM Sans', serif; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .tag {
+      background: var(--green-light); color: var(--green);
+      padding: 4px 10px; border-radius: 100px;
+      font-size: 0.74rem; font-weight: 600;
+    }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; }
+    .price { font-weight: 700; font-size: 1.1rem; color: var(--text); }
+    .price span { font-size: 0.78rem; color: var(--muted); font-weight: 400; }
+    .btn-hire {
+      background: var(--green); color: white;
+      padding: 9px 20px; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 600; border: none;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+    }
+    .btn-hire:hover { background: var(--green-dark); }
+
+    .floating-badge {
+      position: absolute; background: white;
+      border-radius: 12px; padding: 12px 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      font-size: 0.82rem; font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+      white-space: nowrap;
+    }
+    .fb-top { top: -18px; right: -20px; animation: float 3s ease-in-out infinite; }
+    .fb-bottom { bottom: -18px; left: -20px; animation: float 3s 1.5s ease-in-out infinite; }
+    @keyframes float { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-6px); } }
+    .fb-icon { font-size: 1.1rem; }
+    .fb-green { color: var(--green); }
+    .fb-gold { color: var(--gold); }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(22px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity:0; transform:translateY(16px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: white; padding: 20px 5%;
+      border-top: 1px solid #eaecef; border-bottom: 1px solid #eaecef;
+    }
+    .trust-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; gap: 40px;
+      flex-wrap: wrap; justify-content: center;
+    }
+    .trust-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+    .trust-logos { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+    .trust-logo {
+      font-weight: 700; font-size: 0.9rem; color: #b0b8c1;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .trust-logo:hover { color: var(--muted); }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 5%; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      display: inline-block;
+      background: var(--green-light); color: var(--green);
+      padding: 5px 14px; border-radius: 100px;
+      font-size: 0.74rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      margin-bottom: 14px; border: 1px solid rgba(27,142,90,0.15);
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.2; margin-bottom: 14px;
+    }
+    .section-sub {
+      color: var(--muted); font-size: 1rem;
+      max-width: 520px; margin-bottom: 50px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-bg { background: white; }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 36px; position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute; top: 32px; left: 10%; right: 10%;
+      height: 2px; background: linear-gradient(90deg, var(--green), rgba(27,142,90,0.1));
+      z-index: 0;
+    }
+    .step {
+      background: var(--bg); border-radius: var(--radius);
+      padding: 32px 28px; position: relative; z-index: 1;
+      border: 1px solid rgba(27,142,90,0.08);
+      transition: all 0.3s; cursor: default;
+    }
+    .step:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: var(--green-light); }
+    .step-num {
+      width: 56px; height: 56px; background: var(--green);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 1.4rem;
+      font-weight: 700; color: white; margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(27,142,90,0.3);
+    }
+    .step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .step p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background: white; border-radius: var(--radius);
+      padding: 28px 24px; text-align: center;
+      border: 1.5px solid #eaecef;
+      transition: all 0.3s; cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--green); transform: scaleX(0);
+      transition: transform 0.3s; transform-origin: left;
+    }
+    .service-card:hover { border-color: var(--green); transform: translateY(-4px); box-shadow: 0 12px 36px rgba(27,142,90,0.12); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 56px; height: 56px; background: var(--green-light);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin: 0 auto 16px; transition: transform 0.3s;
+    }
+    .service-card:hover .service-icon { transform: scale(1.1); }
+    .service-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .service-card p { font-size: 0.8rem; color: var(--muted); }
+
+    /* ── WRITERS ── */
+    .writers-bg { background: white; }
+    .writers-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; margin-bottom: 40px; }
+    .writers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .writer-card {
+      background: var(--bg); border-radius: var(--radius);
+      padding: 28px; border: 1.5px solid #eaecef;
+      transition: all 0.3s;
+    }
+    .writer-card:hover { border-color: var(--green); box-shadow: 0 12px 40px rgba(27,142,90,0.1); transform: translateY(-4px); }
+    .wc-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+    .wc-avatar {
+      width: 50px; height: 50px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem; color: white;
+    }
+    .av1 { background: linear-gradient(135deg,#1B8E5A,#34d399); }
+    .av2 { background: linear-gradient(135deg,#2563EB,#60a5fa); }
+    .av3 { background: linear-gradient(135deg,#7c3aed,#a78bfa); }
+    .av4 { background: linear-gradient(135deg,#dc2626,#fb7185); }
+    .wc-meta { flex: 1; }
+    .wc-meta h4 { font-weight: 700; font-size: 0.95rem; margin-bottom: 2px; }
+    .wc-meta .role { font-size: 0.78rem; color: var(--muted); }
+    .top-badge {
+      background: #fef3c7; color: #92400e;
+      padding: 3px 10px; border-radius: 100px;
+      font-size: 0.68rem; font-weight: 700; white-space: nowrap;
+    }
+    .wc-stars { color: var(--gold); font-size: 0.82rem; margin-bottom: 12px; }
+    .wc-stars span { color: var(--muted); font-family: 'DM Sans', sans-serif; }
+    .wc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .wc-tag {
+      background: white; border: 1px solid #e2e6ea;
+      color: var(--muted); padding: 3px 9px; border-radius: 100px;
+      font-size: 0.72rem; font-weight: 500;
+    }
+    .wc-footer { display: flex; justify-content: space-between; align-items: center; }
+    .wc-orders { font-size: 0.78rem; color: var(--muted); }
+    .wc-orders strong { color: var(--text); }
+    .btn-view {
+      padding: 7px 16px; border: 1.5px solid var(--green);
+      color: var(--green); background: transparent;
+      border-radius: 7px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+    }
+    .btn-view:hover { background: var(--green); color: white; }
+
+    /* ── STATS ── */
+    .stats-section { background: var(--green); padding: 70px 5%; }
+    .stats-grid {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center;
+    }
+    .stat-block { color: white; }
+    .stat-block .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 700; margin-bottom: 6px;
+      display: block;
+    }
+    .stat-block .lbl { font-size: 0.85rem; opacity: 0.85; }
+
+    /* ── TESTIMONIALS ── */
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .review-card {
+      background: white; border-radius: var(--radius);
+      padding: 28px; border: 1px solid #eaecef;
+      transition: box-shadow 0.3s;
+    }
+    .review-card:hover { box-shadow: 0 12px 40px rgb(3, 235, 15);
+    }
+    .review-stars { color: var(--gold); margin-bottom: 14px; font-size: 0.9rem; }
+    .review-text { font-size: 0.92rem; color: var(--text); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .rv-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 0.85rem;
+    }
+    .rv1 { background: linear-gradient(135deg,#1B8E5A,#34d399); }
+    .rv2 { background: linear-gradient(135deg,#2563EB,#60a5fa); }
+    .rv3 { background: linear-gradient(135deg,#7c3aed,#a78bfa); }
+    .rv-name { font-weight: 700; font-size: 0.88rem; }
+    .rv-role { font-size: 0.75rem; color: var(--muted); }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: linear-gradient(135deg, #0f5c37, #1B8E5A);
+      padding: 90px 5%; text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .cta-inner { position: relative; z-index: 1; }
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: white; margin-bottom: 16px;
+    }
+    .cta-section p { color: rgba(255,255,255,0.8); font-size: 1.05rem; margin-bottom: 36px; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-cta-white {
+      padding: 14px 32px; background: white; color: var(--green);
+      border: none; border-radius: 10px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: all 0.25s; box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+    }
+    .btn-cta-white:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .btn-cta-outline {
+      padding: 14px 32px; background: transparent; color: white;
+      border: 2px solid rgba(255,255,255,0.5); border-radius: 10px;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; transition: all 0.25s;
+    }
+    .btn-cta-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111827; color: #9ca3af;
+      padding: 60px 5% 30px;
+    }
+    .footer-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand h3 {
+      font-family: 'Playfair Display', serif;
+      color: white; font-size: 1.3rem; margin-bottom: 10px;
+    }
+    .footer-brand h3 span { color: var(--green); }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.7; margin-bottom: 20px; }
+    .footer-socials { display: flex; gap: 10px; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: #1f2937; display: flex; align-items: center; justify-content: center;
+      color: #9ca3af; font-size: 0.85rem; text-decoration: none;
+      transition: all 0.2s;
+    }
+    .social-btn:hover { background: var(--green); color: white; }
+    .footer-col h4 { color: white; font-size: 0.88rem; font-weight: 700; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a { color: #9ca3af; text-decoration: none; font-size: 0.84rem; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--green); }
+    .footer-bottom {
+      max-width: 1100px; margin: 0 auto;
+      padding-top: 24px; border-top: 1px solid #1f2937;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+      font-size: 0.8rem;
+    }
+    .footer-bottom a { color: #9ca3af; text-decoration: none; }
+    .footer-bottom a:hover { color: var(--green); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s;
+      padding: 20px;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: white; border-radius: 20px;
+      width: 100%; max-width: 440px;
+      padding: 40px; position: relative;
+      transform: translateY(20px); transition: transform 0.3s;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      background: #f3f4f6; border: none; border-radius: 8px;
+      width: 32px; height: 32px; cursor: pointer;
+      font-size: 1rem; display: flex; align-items: center; justify-content: center;
+    }
+    .modal h2 {
+      font-size: 1.5rem; margin-bottom: 6px;
+      font-family: 'Playfair Display', serif;
+    }
+    .modal-tabs {
+      display: flex; gap: 0; margin: 20px 0; border-bottom: 2px solid #e5e7eb;
+    }
+    .modal-tab {
+      padding: 10px 20px; background: none; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+      color: var(--muted); transition: all 0.2s; border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+    }
+    .modal-tab.active { color: var(--green); border-bottom-color: var(--green); }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 7px; color: var(--text); }
+    .form-group input, .form-group select {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid #e5e7eb; border-radius: 9px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      color: var(--text); transition: border-color 0.2s; outline: none;
+      background: var(--bg);
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--green); background: white; }
+    .form-group .hint { font-size: 0.75rem; color: var(--muted); margin-top: 5px; }
+    .btn-submit {
+      width: 100%; padding: 13px;
+      background: var(--green); color: white; border: none;
+      border-radius: 10px; font-size: 1rem; font-weight: 700;
+      font-family: 'DM Sans', sans-serif; cursor: pointer;
+      transition: all 0.2s; box-shadow: 0 4px 16px rgba(27,142,90,0.3);
+      margin-top: 6px;
+    }
+    .btn-submit:hover { background: var(--green-dark); }
+    .modal-switch { text-align: center; margin-top: 16px; font-size: 0.85rem; color: var(--muted); }
+    .modal-switch a { color: var(--green); font-weight: 600; cursor: pointer; }
+    .role-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .role-card {
+      padding: 14px; border: 1.5px solid #e5e7eb; border-radius: 10px;
+      text-align: center; cursor: pointer; transition: all 0.2s;
+    }
+    .role-card.selected { border-color: var(--green); background: var(--green-light); }
+    .role-card .rc-icon { font-size: 1.5rem; margin-bottom: 6px; }
+    .role-card h4 { font-size: 0.85rem; font-weight: 700; }
+    .role-card p { font-size: 0.72rem; color: var(--muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { max-width: 400px; margin: 0 auto; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .steps-grid::before { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      nav .nav-cta { display: none; }
+    }
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 2rem; }
+      .hero { padding-top: 110px; }
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 90;
+      background: white; padding: 90px 5% 40px;
+      transform: translateX(-100%); transition: transform 0.3s;
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu ul { list-style: none; }
+    .mobile-menu ul li { border-bottom: 1px solid #f3f4f6; }
+    .mobile-menu ul a { display: block; padding: 16px 0; font-size: 1.05rem; color: var(--text); text-decoration: none; font-weight: 500; }
+    .mobile-menu .mob-cta { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+
+    /* scroll reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: all 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-icon">S</div>
+    <span class="logo-text">Elite<span>solvex</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#writers">Find Writers</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact us">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <button class="btn-outline" onclick="openModal('login')">Log In</button>
+    <button class="btn-primary" onclick="openModal('register')">Get Started</button>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#how-it-works" onclick="closeMobileMenu()">How It Works</a></li>
+    <li><a href="#services" onclick="closeMobileMenu()">Services</a></li>
+    <li><a href="#writers" onclick="closeMobileMenu()">Find Writers</a></li>
+    <li><a href="#reviews" onclick="closeMobileMenu()">Reviews</a></li>
+    <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
+  </ul>
+  <div class="mob-cta">
+    <button class="btn-outline" onclick="openModal('login'); closeMobileMenu()">Log In</button>
+    <button class="btn-primary" onclick="openModal('register'); closeMobileMenu()">Get Started</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-label">✦ Trusted Academic Marketplace</div>
+      <h1>
+        Expert Academic Help,<br>
+        <span class="underline-wrap accent">On Your Terms</span>
+      </h1>
+      <p class="hero-sub">
+        Connect with verified PhD writers, editors, and researchers. Get high-quality academic support — from essays to data analysis — delivered on time, every time.
+      </p>
+      <div class="hero-actions">
+        <a href="#" class="btn-hero btn-hero-primary" onclick="openModal('register'); return false;">Place Your Order</a>
+        <a href="#writers" class="btn-hero btn-hero-secondary">Browse Writers ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">12<span>K+</span></div>
+          <div class="stat-label">Orders Completed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">98<span>%</span></div>
+          <div class="stat-label">Satisfaction Rate</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">500<span>+</span></div>
+          <div class="stat-label">Verified Writers</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-badge fb-top">
+        <span class="fb-icon fb-green">✓</span>
+        <div>
+          <div style="font-size:0.78rem;font-weight:700;">Order Completed</div>
+          <div style="font-size:0.7rem;color:var(--muted);font-weight:400;">2 hours before deadline</div>
+        </div>
+      </div>
+      <div class="hero-card-main">
+        <div class="writer-card-header">
+          <div class="writer-avatar">DR</div>
+          <div class="writer-info">
+            <h4>Dr.Michael Anderson</h4>
+            <p>Software Engineering · 8 yrs experience</p>
+          </div>
+          <span class="badge-phd">PhD</span>
+        </div>
+        <div class="stars">★★★★★ <span>4.97 (312 reviews)</span></div>
+        <div class="tags">
+          <span class="tag">Research</span>
+          <span class="tag">Data Analysis</span>
+          <span class="tag">Econometrics</span>
+        </div>
+        <div class="card-footer">
+          <div class="price">From $15 <span>/ page</span></div>
+          <button class="btn-hire" onclick="openModal('register')">Hire Now</button>
+        </div>
+      </div>
+      <div class="floating-badge fb-bottom">
+        <span class="fb-icon fb-gold">★</span>
+        <div>
+          <div style="font-size:0.78rem;font-weight:700;">Top Rated</div>
+          <div style="font-size:0.7rem;color:var(--muted);font-weight:400;">500+ 5-star reviews today</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner"style=background-color:green;width:100%;padding:20px>
+    <span class="trust-label" style="color:white;font-size:18px" >Trusted by students from</span>
+    <div class="trust-logos" >
+      <span class="trust-logo">Harvard</span>
+      <span class="trust-logo">Oxford</span>
+      <span class="trust-logo">MIT</span>
+      <span class="trust-logo">Stanford</span>
+      <span class="trust-logo">Cambridge</span>
+      <span class="trust-logo">Columbia</span>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-bg" id="how-it-works">
+  <div class="section-inner">
+    <span class="section-label reveal">How It Works</span>
+    <h2 class="reveal">Simple, Fast, and Reliable</h2>
+    <p class="section-sub reveal">From placing your order to receiving expert work — the whole process takes minutes, not hours.</p>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>Place Your Order</h3>
+        <p>Describe your assignment, set a deadline, choose a citation style, and upload any reference files. It takes under 2 minutes.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h3>Choose Your Writer</h3>
+        <p>Review bids from verified writers or select your preferred expert. Check their ratings, specializations, and past reviews.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h3>Get Your Work</h3>
+        <p>Receive high-quality, plagiarism-free work on time. Request revisions if needed — we ensure 100% satisfaction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <span class="section-label reveal">Our Services</span>
+    <h2 class="reveal">Academic Help, Every Subject</h2>
+    <p class="section-sub reveal">From high school essays to PhD dissertations — our verified experts cover it all.</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">✍️</div>
+        <h3>Writing Services</h3>
+        <p>Essays Writing,Research papers, Terms papers,Lab Reports, and more.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔍</div>
+        <h3>Editing & Proofreading</h3>
+        <p>Grammar & Language,Foramtting & Referencing, structure, and citation corrections.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📊</div>
+        <h3>Online Classes & Exams</h3>
+        <p>Online Class Support, Quizzes & Assignments,Midterm & Final Exams</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔬</div>
+        <h3>Research Assistance</h3>
+        <p> SPSS & STATA Analysis,R programming,Excel Data Analysis,Qualitative Analysis, Literature reviews, methodology, data collection.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📐</div>
+        <h3>Tutoring</h3>
+        <p>One-on-one sessions with subject-matter experts.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📄</div>
+        <h3>Presentations</h3>
+        <p>PowerPoints, reports, and visual data storytelling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WRITERS -->
+<section class="writers-bg" id="writers">
+  <div class="section-inner">
+    <div class="writers-header">
+      <div>
+        <span class="section-label reveal">Top Writers</span>
+        <h2 class="reveal">Meet Our Verified Experts</h2>
+        <p class="section-sub reveal" style="margin-bottom:0">All writers are vetted, credential-verified, and rated by real clients.</p>
+      </div>
+      <a href="#" class="btn-outline reveal" style="white-space:nowrap;text-decoration:none;padding:11px 24px;display:inline-block">View All Writers →</a>
+    </div>
+    <div class="writers-grid">
+      <div class="writer-card reveal">
+        <div class="wc-header">
+          <div class="wc-avatar av1">JM</div>
+          <div class="wc-meta">
+            <h4>Dr.Daniel Thompson</h4>
+            <div class="role">PhD · Business & Finance</div>
+          </div>
+          <span class="top-badge">⭐ Top Writer</span>
+        </div>
+        <div class="wc-stars">★★★★★ <span>4.98 (427 reviews)</span></div>
+        <div class="wc-tags">
+          <span class="wc-tag">Business</span>
+          <span class="wc-tag">Finance</span>
+          <span class="wc-tag">MBA</span>
+        </div>
+        <div class="wc-footer">
+          <div class="wc-orders">Orders: <strong>1,204</strong></div>
+          <button class="btn-view" onclick="openModal('register')">View Profile</button>
+        </div>
+      </div>
+      <div class="writer-card reveal">
+        <div class="wc-header">
+          <div class="wc-avatar av2">SP</div>
+          <div class="wc-meta">
+            <h4>Dr. Sarah Williams</h4>
+            <div class="role">PhD · Psychology & Health</div>
+          </div>
+          <span class="top-badge">⭐ Top Writer</span>
+        </div>
+        <div class="wc-stars">★★★★★ <span>4.97 (381 reviews)</span></div>
+        <div class="wc-tags">
+          <span class="wc-tag">Psychology</span>
+          <span class="wc-tag">Nursing</span>
+          <span class="wc-tag">Research</span>
+        </div>
+        <div class="wc-footer">
+          <div class="wc-orders">Orders: <strong>946</strong></div>
+          <button class="btn-view" onclick="openModal('register')">View Profile</button>
+        </div>
+      </div>
+      <div class="writer-card reveal">
+        <div class="wc-header">
+          <div class="wc-avatar av3">AK</div>
+          <div class="wc-meta">
+            <h4>Prof.James O'Connor</h4>
+            <div class="role">MSc · STEM & Engineering</div>
+          </div>
+        </div>
+        <div class="wc-stars">★★★★★ <span>4.95 (258 reviews)</span></div>
+        <div class="wc-tags">
+          <span class="wc-tag">Mathematics</span>
+          <span class="wc-tag">Engineering</span>
+          <span class="wc-tag">Data</span>
+        </div>
+        <div class="wc-footer">
+          <div class="wc-orders">Orders: <strong>712</strong></div>
+          <button class="btn-view" onclick="openModal('register')">View Profile</button>
+        </div>
+      </div>
+      <div class="writer-card reveal">
+        <div class="wc-header">
+          <div class="wc-avatar av4">LN</div>
+          <div class="wc-meta">
+            <h4>Dr.Emily Carter</h4>
+            <div class="role">MA · Literature & Law</div>
+          </div>
+        </div>
+        <div class="wc-stars">★★★★★ <span>4.96 (193 reviews)</span></div>
+        <div class="wc-tags">
+          <span class="wc-tag">Law</span>
+          <span class="wc-tag">Literature</span>
+          <span class="wc-tag">History</span>
+        </div>
+        <div class="wc-footer">
+          <div class="wc-orders">Orders: <strong>534</strong></div>
+          <button class="btn-view" onclick="openModal('register')">View Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-block reveal">
+      <span class="num" data-target="12000">0</span>
+      <div class="lbl">Orders Completed</div>
+    </div>
+    <div class="stat-block reveal">
+      <span class="num" data-target="500">0</span>
+      <div class="lbl">Verified Writers</div>
+    </div>
+    <div class="stat-block reveal">
+      <span class="num" data-target="98">0</span>
+      <div class="lbl">% Client Satisfaction</div>
+    </div>
+    <div class="stat-block reveal">
+      <span class="num" data-target="50">0</span>
+      <div class="lbl">Subjects Covered</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-inner">
+    <span class="section-label reveal">Testimonials</span>
+    <h2 class="reveal">TESTIMONIALS</h2>
+    <p class="section-sub reveal">Thousands of students trust Elitesolvex for their most important assignments.</p>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I was panicking over my dissertation literature review, and Elitesolvex connected me with Dr.Michael Anderson in under an hour. The quality was incredible — far beyond what I expected."</p>
+        <div class="reviewer">
+          <div class="rv-avatar rv1">MK</div>
+          <div>
+            <div class="rv-name">Linda K.Roberts</div>
+            <div class="rv-role">MBA Student, Nairobi</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I used Elitesolvex for my economics data analysis. The writer knew SPSS inside-out and delivered two days early. Will definitely use again."</p>
+        <div class="reviewer">
+          <div class="rv-avatar rv2">TA</div>
+          <div>
+            <div class="rv-name">Temi A.</div>
+            <div class="rv-role">BSc Economics, Lagos</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"As a working mom going back to school, this service is a lifesaver. Professional, fast, and the communication through the platform is seamless. 10/10."</p>
+        <div class="reviewer">
+          <div class="rv-avatar rv3">JO</div>
+          <div>
+            <div class="rv-name">Janet O.</div>
+            <div class="rv-role">MSc Public Health, Accra</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+     
+</section>
+<section id="contact us">
+     <div class="section-inner">
+        <span class="section-label reveal">Contact Us</span>
+        <h2 class="reveal">Get in Touch</h2>
+        <a href="#" >Twitter</a><br>
+        <a href="#" >Facebook</a><br>
+        <a href="#">Instagram</a><br>
+        <a href="#" >WhatsApp</a><br>
+      </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Ready to Get Expert Help?</h2>
+    <p>Join 12,000+ students already using Elitesolvex. Place your first order in 2 minutes.</p>
+    <div class="cta-buttons">
+      <button class="btn-cta-white" onclick="openModal('register')">Place an Order — It's Free</button>
+    
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Elite<span>solvex</span></h3>
+      <p>The trusted marketplace connecting students and researchers with verified academic experts worldwide.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" title="Twitter">𝕏</a>
+        <a href="#" class="social-btn" title="Facebook">f</a>
+        <a href="#" class="social-btn" title="Instagram">◎</a>
+        <a href="#" class="social-btn" title="Whatsapp">💹</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Find Writers</a></li>
+        <li><a href="#">Place an Order</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+   
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Anti-Plagiarism Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Elitesolvex. All rights reserved.</span>
+    <span>Built with 💚 for students everywhere</span>
+    <span><a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Cookies</a></span>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 id="modalTitle">Welcome Back</h2>
+    <p id="modalSub" style="color:var(--muted);font-size:0.88rem;margin-bottom:4px;">Sign in to your account</p>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="loginTab" onclick="switchTab('login')">Log In</button>
+      <button class="modal-tab" id="registerTab" onclick="switchTab('register')">Sign Up</button>
+    </div>
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="Enter your password"/>
+        <div class="hint"><a href="#" style="color:var(--green);font-size:0.78rem;">Forgot password?</a></div>
+      </div>
+      <button class="btn-submit">Log In to ScholarHive</button>
+      <div class="modal-switch">Don't have an account? <a onclick="switchTab('register')">Sign up free</a></div>
+    </div>
+    <!-- REGISTER FORM -->
+    <div id="registerForm" style="display:none">
+      <div class="role-cards" id="roleCards">
+        <div class="role-card selected" onclick="selectRole('client', this)">
+          <div class="rc-icon">📚</div>
+          <h4>I'm a Client</h4>
+          <p>I need academic help</p>
+        </div>
+        
+      </div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your full name"/>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+1 (555) 123-4567"/>
+      </div>
+      <div>
+         <select id="Academic Level">
+          <option value="Select Level">Select Academic Level</option>
+<option value="High School">High School</option>
+<option value="Undergraduate">Undergraduate</option>
+<option value="Graduate">Graduate</option>
+<option value="Doctoral">Doctoral</option>
+</select>
+<br>
+<br>
+      </div>
+      <div>
+  <select id="Academic services">
+    <option value="Select Services">Select Service</option>
+<option value="Writing services">Writing services</option>
+<option value="Editing and proofreading">Editing and proofreading</option>
+<option value="Online classes & Exams">Online classes & Exams</option>
+<option value="Data & Research Support">Data & Research Support</option>
+</select>
+</div>
+<br>
+<div>
+  <select id="Subject">
+    <option value="Select Subjects">Select Subject</option>
+<option value="Business & Management">Business & Management</option>
+<option value="Economics &Finance">Economics &Finance</option>
+<option value="Education">Education</option>
+<option value="Health & Medical Sciences">Health & Medical Sciences</option>
+<option value="Law & Legal Studies">Law & Legal Studies</option>
+<option value="IT & Computer Science">IT & Computer Science</option>
+<option value="Engineering">Engineering</option>
+<option value="Physchology">Physchology</option>
+<option value="Humanities & Social Sciences">Humanities & Social Sciences</option>
+</select>
+<br>
+<br>
+
+  <p>Pages(optional) </p>
+    <div id="btncontainer" style="padding:5px;;align-content: center;">
+        <button id="decreaseBtn" class="buttons"style=width:40px;height:20px;>-</button><label id="countLabel"style=padding:20px;>1 </label>
+          <button id="increaseBtn" class="buttons"style=width:40px;height:20px;>+</button>
+    </div>
+    <br>
+    <div class="form-group">
+        <label>SET BURGET in USD</label>
+        <input type="number" placeholder="15 USD" min="15"/>
+      </div>
+
+</div>
+<div class="calendar">
+  <label for="Deadline">Set Deadline:</label>
+<input type="datetime-local" id="Deadline">
+</div>
+<br>
+<br>
+
+</section>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="Create a strong password"/>
+        <div class="hint">Minimum 8 characters with uppercase and numbers.</div>
+      </div>
+      <button class="btn-submit" id="registerBtn">Create My Account</button>
+      <div class="modal-switch">Already have an account? <a onclick="switchTab('login')">Log in</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── Navbar scroll ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // ── Mobile menu ──
+  function toggleMobileMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // ── Modal ──
+  function openModal(type) {
+    document.getElementById('authModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    switchTab(type || 'login');
+  }
+  function closeModal() {
+    document.getElementById('authModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('authModal')) closeModal();
+  }
+  function switchTab(tab) {
+    const isLogin = tab === 'login';
+    document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+    document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
+    document.getElementById('loginTab').classList.toggle('active', isLogin);
+    document.getElementById('registerTab').classList.toggle('active', !isLogin);
+    document.getElementById('modalTitle').textContent = isLogin ? 'Welcome Back' : 'Create Account';
+    document.getElementById('modalSub').textContent = isLogin ? 'Sign in to your account' : 'Join ScholarHive for free';
+  }
+  function selectRole(role, el) {
+    document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('registerBtn').textContent =
+      role === 'writer' ? 'Join as a Writer' : 'Create My Account';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ── Scroll reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const siblings = Array.from(entry.target.parentNode.children);
+        const delay = siblings.indexOf(entry.target) * 80;
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Counter animation ──
+  function animateCounter(el, target) {
+    const isLarge = target >= 1000;
+    const suffix = el.closest('.stat-block') ? '' : '';
+    let start = 0;
+    const duration = 1800;
+    const step = Math.ceil(target / (duration / 16));
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { start = target; clearInterval(timer); }
+      el.textContent = isLarge ? (start / 1000).toFixed(1) + 'K+' : start + (target === 98 ? '%' : (target === 50 ? '+' : '+'));
+    }, 16);
+  }
+  //number of pages
+const decreaseBtn = document.getElementById("decreaseBtn");
+const increaseBtn = document.getElementById("increaseBtn");
+const countLabel = document.getElementById("countLabel");
+let count=1;
+let minimum=1;
+let maximum=99;
+
+decreaseBtn.onclick = function(){ 
+    count--;
+    if(count<minimum) count=minimum;
+    countLabel.textContent=count;
+}
+increaseBtn.onclick = function(){
+    count++;
+    countLabel.textContent=count;
+}
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        animateCounter(el, target);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.num[data-target]').forEach(el => counterObserver.observe(el));
+</script>
+</body>
+</php>
